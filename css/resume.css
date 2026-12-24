@@ -1,0 +1,203 @@
+:root {
+  --ink: #1b1814;
+  --muted: #5f584e;
+  --line: #e4d9c8;
+  --paper: #fffdf8;
+  --teal: #123c3a;
+  --copper: #b4532a;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Outfit", sans-serif;
+  background: #efe8db;
+  color: var(--ink);
+  line-height: 1.55;
+}
+
+a {
+  color: inherit;
+}
+
+.toolbar {
+  width: min(860px, calc(100% - 32px));
+  margin: 20px auto 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.toolbar a,
+.toolbar button {
+  border: 0;
+  background: var(--teal);
+  color: #fff;
+  border-radius: 999px;
+  padding: 10px 16px;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.resume {
+  width: min(860px, calc(100% - 32px));
+  margin: 18px auto 40px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 36px;
+}
+
+.resume-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 22px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.kicker {
+  color: var(--copper);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+h1, h2, h3 {
+  font-family: "Fraunces", serif;
+}
+
+h1 {
+  font-size: 2.4rem;
+  margin: 6px 0;
+}
+
+.role {
+  color: var(--teal);
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.contact-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  list-style: none;
+  color: var(--muted);
+}
+
+.resume-header img {
+  width: 118px;
+  height: 148px;
+  object-fit: cover;
+  object-position: center 16%;
+  border-radius: 12px;
+}
+
+section {
+  margin-top: 24px;
+}
+
+h2 {
+  font-size: 1.15rem;
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+}
+
+.skill-columns,
+.edu,
+.job-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.skill-columns > div,
+.edu > div:first-child {
+  flex: 1;
+}
+
+ul {
+  padding-left: 18px;
+}
+
+.job + .job {
+  margin-top: 16px;
+}
+
+.project-list {
+  columns: 1;
+}
+
+.project-list a {
+  color: var(--teal);
+  font-weight: 600;
+}
+
+.project-list li + li {
+  margin-top: 6px;
+}
+
+.job-sub,
+.edu p,
+.pending,
+section > p {
+  color: var(--muted);
+}
+
+.job-top span,
+.edu-meta {
+  color: var(--teal);
+  font-weight: 600;
+  text-align: right;
+}
+
+.edu + .edu {
+  margin-top: 14px;
+}
+
+.pending {
+  margin-top: 10px;
+  font-size: 0.92rem;
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+
+  .no-print {
+    display: none;
+  }
+
+  .resume {
+    width: 100%;
+    margin: 0;
+    border: 0;
+    padding: 0;
+  }
+}
+
+@media (max-width: 700px) {
+  .resume-header,
+  .skill-columns,
+  .edu,
+  .job-top,
+  .toolbar {
+    flex-direction: column;
+  }
+
+  .project-list a {
+    word-break: break-word;
+  }
+
+  .resume {
+    padding: 22px;
+  }
+}
