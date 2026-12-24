@@ -63,7 +63,8 @@ filterButtons.forEach((button) => {
 
     filterButtons.forEach((item) => item.classList.toggle("active", item === button));
     projectCards.forEach((card) => {
-      const show = filter === "all" || card.dataset.category === filter;
+      const tags = (card.dataset.tags || "").split(" ");
+      const show = filter === "all" || card.dataset.category === filter || tags.includes(filter);
       card.classList.toggle("hidden", !show);
     });
   });
